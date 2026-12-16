@@ -55,6 +55,30 @@
 .degustation-banner a.degustation-banner-link:hover {
     background: #96281b;
 }
+/* Nouvel An : bloc temporaire en tête de l'encart, à retirer après le 31/12/2026 */
+.nouvel-an-banner {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+.degustation-banner .nouvel-an-banner strong {
+    font-size: 1.05rem;
+    color: #e8c77a;
+}
+.degustation-banner a.nouvel-an-banner-cta {
+    padding: 12px 20px;
+    background: #e8c77a;
+    color: #1a1008 !important;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+.degustation-banner a.nouvel-an-banner-cta:hover {
+    background: #f3dba0;
+}
+.degustation-banner a.nouvel-an-banner-menu {
+    color: #fff;
+    text-decoration: underline;
+}
 @media (max-width: 576px) {
     .degustation-banner {
         top: 120px;

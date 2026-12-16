@@ -123,6 +123,26 @@
 }
     </script>
     <!-- SEO-GEO:END -->
+    <style>
+        .presentation-text {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .presentation-text h3 {
+            color: #351606;
+            margin-bottom: 1rem;
+        }
+        .presentation-text p {
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+            .presentation-text {
+                padding: 1.5rem;
+            }
+    </style>
 </head>
 
 <body data-spy="scroll" data-target=".inner-link" data-offset="60">
@@ -158,28 +178,45 @@
             </div>
             <!--/.container-->
         </section>
-        <section class="text-center text-lg-left py-9 background-white" id="target-down-indicator">
+        {# Pas de PDF espagnol : la page ES propose la version anglaise. #}
+        {% set menuLang = "fr" if lang == "fr" else "en" %}
+        {% set menuPdf = "/assets/pdf/MENU_REVEILLON_2026_" + (menuLang | upper) + ".pdf" %}
+        <section class="text-center background-white" id="target-down-indicator" style="padding-top: 2rem; padding-bottom: 3rem;">
             <div class="container">
-                <div class="row justify-content-center">
-                    <div class="">
-                        <a href="/assets/pdf/Menu_nouvel_an_2026.pdf" target="_blank">
+                <div class="row mb-5">
+                    <div class="col-lg-10 mx-auto">
+                        <div class="presentation-text text-center">
+                            <h3 data-i18n="Nouvel-an-date">Réveillon du jeudi 31 décembre 2026</h3>
+                            <p data-i18n="Nouvel-an-intro">Pour dire au revoir à 2026 et accueillir 2027 comme il se doit, nous vous recevons autour de notre menu de fête, en deux services.</p>
+                            {% for n in ["1", "2"] %}
+                            <p>
+                                <strong>{{ ("Nouvel-an-service" + n + "-titre") | t(lang) }}</strong><br>
+                                <strong>{{ ("Nouvel-an-service" + n + "-horaires") | t(lang) }}</strong><br>
+                                {{ ("Nouvel-an-service" + n + "-texte") | t(lang) }}
+                            </p>
+                            {% endfor %}
+                            <p data-i18n="Nouvel-an-infos">Entrées, plats et desserts également disponibles à l'unité. Sur réservation uniquement.</p>
+                            <p class="mt-3 text-center">
+                                <a href="{{ nouvelAn.bookingUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary mb-2" data-i18n="Nouvel-an-reserver">Réserver pour le Nouvel An</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-center mx-auto" style="max-width: 940px;">
+                    {% for apercu in ["menu", "horaires"] %}
+                    <div class="col-lg-6 mb-5 mb-lg-0">
+                        <h4 class="mb-3">{{ ("Nouvel-an-apercu-" + apercu) | t(lang) }}</h4>
+                        <a href="{{ menuPdf }}" target="_blank">
                             <div class="hoverbox">
-                                <img src="/assets/images/preview_nouvel_an_2026.png" alt="" class="menu-preview-image" />
-                                <div
-                                    class="hoverbox-primary-content as-hoverbox-content d-flex align-items-center justify-content-center h-100">
-                                    <!-- <h3 class="color-white">Télécharger le Menu</h3> -->
-                                </div>
-                                <div class="hoverbox-content p-4">
-                                    <div class="hoverbox-bg d-flex align-items-center justify-content-center h-100">
-                                    </div>
-                                </div>
-                                
-                                <h3 class="color-black d-flex align-items-center justify-content-center h-100" data-i18n="Cliquer-menu-nouvel-an">&#8593; Cliquez ci dessus
-                                    pour télécharger le menu du nouvel an&#8593; </h3>
+                                <img src="/assets/images/reveillon_2026_{{ apercu }}_{{ menuLang }}.webp" width="910" height="1287" alt="{{ ('Nouvel-an-apercu-' + apercu) | t(lang) }} — {{ 'Menu-nouvel-an-petit' | t(lang) }} 2026" />
                             </div>
                         </a>
                     </div>
+                    {% endfor %}
                 </div>
+                <p class="mt-5 mb-0 text-center">
+                    <a href="{{ menuPdf }}" target="_blank" class="btn btn-outline-primary" data-i18n="Nouvel-an-telecharger">Télécharger le menu (PDF)</a>
+                </p>
             </div>
             <!--/.container-->
         </section>
